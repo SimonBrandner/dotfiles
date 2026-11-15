@@ -11,6 +11,7 @@ import { NetworkIndicator, NetworksPage } from "./Networks";
 import { NotificationIndicator } from "./Notifications";
 import { NotificationsPage } from "./Notifications";
 import { OverviewIndicator, OverviewPage } from "./Overview";
+import Adw from "gi://Adw?version=1";
 
 export type SectionName =
 	| "overview"

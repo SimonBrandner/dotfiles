@@ -20,11 +20,15 @@ type ClipboardPageTextEntryProps = {
 const ClipboardPageTextEntry = ({
 	content: { text },
 }: ClipboardPageTextEntryProps) => (
-	<Gtk.Inscription
+	<Gtk.Label
 		wrapMode={Pango.WrapMode.WORD}
-		textOverflow={Gtk.InscriptionOverflow.ELLIPSIZE_END}
+		ellipsize={Pango.EllipsizeMode.END}
+		overflow={Gtk.Overflow.HIDDEN}
 		xalign={0}
-		text={text}
+		label={text}
+		lines={3}
+		wrap
+		vexpand
 	/>
 );
 
@@ -44,6 +48,7 @@ const ClipboardPageEntry = ({ entry }: ClipboardPageEntryProps) => {
 		<button
 			onClicked={() => clipboard.copy(entry.id)}
 			class="ClipboardPageEntry"
+			vexpand
 		>
 			{content}
 		</button>

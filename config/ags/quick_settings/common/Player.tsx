@@ -1,4 +1,4 @@
-import { createBinding, With } from "ags";
+import { createBinding } from "ags";
 import Gtk from "gi://Gtk?version=4.0";
 import Mpris from "gi://AstalMpris";
 import { set_QUICK_SETTINGS_PAGE } from "../QuickSettings";
@@ -62,16 +62,20 @@ export const Player = (player: Mpris.Player, overview_page: boolean) => (
 		</box>
 		<box class="Content">
 			<box orientation={Gtk.Orientation.VERTICAL}>
-				<Gtk.Inscription
+				<Gtk.Label
 					class="Title"
-					textOverflow={Gtk.InscriptionOverflow.ELLIPSIZE_END}
+					ellipsize={Pango.EllipsizeMode.END}
+					overflow={Gtk.Overflow.HIDDEN}
 					xalign={0}
-					text={createBinding(player, "title")}
+					maxWidthChars={25}
+					label={createBinding(player, "title")}
 				/>
-				<Gtk.Inscription
-					textOverflow={Gtk.InscriptionOverflow.ELLIPSIZE_END}
+				<Gtk.Label
+					overflow={Gtk.Overflow.HIDDEN}
+					ellipsize={Pango.EllipsizeMode.END}
 					xalign={0}
-					text={createBinding(
+					maxWidthChars={30}
+					label={createBinding(
 						player,
 						"artist"
 					)((artist) => (artist ? artist : ""))}
