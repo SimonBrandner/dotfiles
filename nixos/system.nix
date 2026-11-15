@@ -266,6 +266,7 @@
       libnotify
       cliphist
       librsvg
+      sshfs
 
       # ZSH
       zsh

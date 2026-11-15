@@ -16,6 +16,7 @@
       inherit (pkgs.yaziPlugins) git;
       inherit (pkgs.yaziPlugins) split-tabs;
       inherit (pkgs.yaziPlugins) compress;
+      inherit (pkgs.yaziPlugins) sshfs;
     }
   );
   # FIXME: This is a workaround to fix

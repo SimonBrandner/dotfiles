@@ -6,6 +6,10 @@ require("smart-enter"):setup({
 	open_multi = true,
 })
 
+require("sshfs"):setup({
+	mount_dir = "/tmp/mnt",
+})
+
 th.git = th.git or {}
 th.git.unknown_sign = " "
 th.git.modified_sign = "M"

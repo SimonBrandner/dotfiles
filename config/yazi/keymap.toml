@@ -3,7 +3,14 @@
 [mgr]
 prepend_keymap = [
   { on = "<Esc>", run = "close" },
-  { on = "M", run = "plugin mount", desc = "Mount" },
+  { on = [
+    "M",
+    "m",
+  ], run = "plugin mount", desc = "Mount" },
+  { on = [
+    "M",
+    "s",
+  ], run = "plugin sshfs -- menu", desc = "Open SSHFS options" },
   { on = "l", run = "plugin smart-enter", desc = "Smart enter" },
   { on = "<Enter>", run = "plugin smart-enter", desc = "Smart enter" },
   { on = "F", run = "plugin smart-filter", desc = "Smart filter" },
