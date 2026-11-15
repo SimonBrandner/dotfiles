@@ -12,12 +12,12 @@ export type WindowType =
 	| "quick_settings"
 	| "calendar";
 
+export type AudioDeviceType = "speaker" | "microphone";
+
 const MEMORY_UNITS = ["B", "KB", "MB", "GB", "TB"];
 const WINDOW_NAME_PREFIX = "ags";
 const WALLPAPER_PATH =
 	"$XDG_PICTURES_DIR/Wallpapers/LinuxDistros/NixOS/0002.png";
-
-export type AudioDeviceType = "speaker" | "microphone";
 
 export const getAudioIcon = (
 	type: AudioDeviceType,
