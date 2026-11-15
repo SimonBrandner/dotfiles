@@ -6,6 +6,7 @@ import Gtk from "gi://Gtk?version=4.0";
 import AstalBrightness from "gi://AstalBrightness";
 import { deepEqual, getAudioIcon, getWindowName, setupWindow } from "../utils";
 import { createComputed, createEffect, createState, onCleanup } from "gnim";
+import { audioMuted, audioVolume } from "../utils/MuteAndVolume";
 
 const audio = Wp.get_default().audio;
 const brightness = AstalBrightness.get_default();
@@ -83,36 +84,15 @@ export const ProgressPopup = ({ monitor }: ProgressPopupProps) => {
 		cache[type] = info;
 	};
 
-	// Somehow tracking all speakers is the only thing that avoids breakage
-	// when (un)connecting an HDMI output with a speaker
-	let speakers: Array<[Wp.Endpoint, number, number]> = [];
-	const onSpeakersChanged = () => {
-		speakers.forEach(([speaker, volumeHandler, muteHandler]) => {
-			speaker.disconnect(volumeHandler);
-			speaker.disconnect(muteHandler);
-		});
-
-		const ifDefaultUpdate = (speaker: Wp.Endpoint) => {
-			if (speaker.isDefault) {
-				update("audio-speaker");
-			}
-		};
-		speakers =
-			audio.speakers?.map((speaker) => [
-				speaker,
-				speaker.connect("notify::volume", () => ifDefaultUpdate(speaker)),
-				speaker.connect("notify::mute", () => ifDefaultUpdate(speaker)),
-			]) ?? [];
-	};
-	onSpeakersChanged();
-
-	const speakersHandler = audio.connect("notify::speakers", onSpeakersChanged);
+	createEffect(() => {
+		audioMuted();
+		audioVolume();
+		update("audio-speaker");
+	});
 	const brightnessHandler = brightness.connect("brightness-changed", () =>
 		update("brightness-screen")
 	);
-
 	onCleanup(() => {
-		audio.disconnect(speakersHandler);
 		brightness.disconnect(brightnessHandler);
 	});
 
