@@ -72,7 +72,6 @@ in {
         libadwaita
         libgtop
         fzf
-        gtksourceview
         accountsservice
       ];
     };

@@ -51,7 +51,6 @@
       luks.devices = {
         root = {
           device = "/dev/nvme0n1p3";
-          preLVM = true;
         };
       };
     };
@@ -73,6 +72,7 @@
   ];
   hardware = {
     cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+    tuxedo-drivers.enable = true;
     tuxedo-rs = {
       enable = true;
       tailor-gui.enable = true;

@@ -135,12 +135,14 @@
       enable = true;
       nssmdns4 = true;
       openFirewall = true;
-      publish = {
-        enable = true;
-        addresses = true;
-        workstation = true;
-        userServices = true;
-        domain = true;
+      settings = {
+        publish = {
+          disable-publishing = false;
+          publish-workstation = true;
+          disable-user-service-publishing = false;
+          publish-addresses = true;
+          publish-domain = true;
+        };
       };
     };
     pulseaudio = {
@@ -200,7 +202,6 @@
   nixpkgs = {
     config = {
       allowUnfree = true;
-      pulseaudio = true;
       permittedInsecurePackages = [
         "python3.12-youtube-dl-2021.12.17"
         "gradle-7.6.6"
@@ -228,7 +229,6 @@
       intel-compute-runtime
       clinfo
       ntfs3g
-      cryfs
       android-file-transfer
       fprintd
       bluez
@@ -328,7 +328,7 @@
       typstyle
 
       # TeX
-      texlive.combined.scheme-full
+      texliveFull
       texlab
 
       # Haskell
@@ -347,7 +347,7 @@
       )
 
       # Rocq
-      coq
+      rocqPackages.coq
 
       # Ocaml
       ocamlPackages.ocaml-lsp
