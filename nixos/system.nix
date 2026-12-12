@@ -1,6 +1,5 @@
 {
   pkgs,
-  pkgs-discord,
   inputs,
   ...
 }: {
@@ -492,7 +491,7 @@
       firefox
       qdirstat
       megasync
-      pkgs-discord.discord
+      discord
       ferdium
       geogebra6
       spotify
@@ -574,14 +573,12 @@
     };
   };
   xdg.portal = {
+    enable = true;
     xdgOpenUsePortal = true;
-    config = {
-      common = {
-        default = [
-          "gnome"
-        ];
-      };
-    };
+    config.common.default = [
+      "gnome"
+      "gtk"
+    ];
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
       xdg-desktop-portal-gnome

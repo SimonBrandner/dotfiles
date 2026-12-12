@@ -1,7 +1,6 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixpkgs-discord.url = "github:NixOS/nixpkgs/03b3121df26689191c0cb63ea419ff50741c0bd7";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -22,19 +21,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = {
-    nixpkgs,
-    nixpkgs-discord,
-    ...
-  } @ inputs: {
+  outputs = {nixpkgs, ...} @ inputs: {
     nixosConfigurations = let
       system = "x86_64-linux";
       specialArguments = {
         inputs = inputs;
-        pkgs-discord = import nixpkgs-discord {
-          inherit system;
-          config.allowUnfree = true;
-        };
       };
     in {
       "TuxedoInfinityBook14Gen8" = nixpkgs.lib.nixosSystem {
