@@ -140,7 +140,7 @@ const Body = ({ text }: { text: string }) => (
 		wrap
 		class="Body"
 		label={text}
-		wrapMode={Pango.WrapMode.WORD}
+		wrapMode={Pango.WrapMode.WORD_CHAR}
 		justify={Gtk.Justification.LEFT}
 		ellipsize={Pango.EllipsizeMode.END}
 		xalign={0}

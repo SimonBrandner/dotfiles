@@ -21,7 +21,7 @@ const ClipboardPageTextEntry = ({
 	content: { text },
 }: ClipboardPageTextEntryProps) => (
 	<Gtk.Label
-		wrapMode={Pango.WrapMode.WORD}
+		wrapMode={Pango.WrapMode.WORD_CHAR}
 		ellipsize={Pango.EllipsizeMode.END}
 		overflow={Gtk.Overflow.HIDDEN}
 		xalign={0}
